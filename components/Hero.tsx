@@ -32,7 +32,6 @@ export default function Hero() {
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const textY = useTransform(scrollYProgress, [0, 1], ["0%", "-60%"]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
@@ -43,10 +42,10 @@ export default function Hero() {
         <div className="pointer-events-none absolute inset-x-0 top-1/2 z-0 h-[70vh] w-full -translate-y-1/2 bg-[radial-gradient(circle_at_center,rgba(255,235,185,0.5)_0%,transparent_70%)]" />
 
         <motion.div
-          style={{ y: imgY, scale: imgScale }}
-          className="pointer-events-none absolute inset-0 z-10 will-change-transform"
+          style={{ y: imgY }}
+          className="pointer-events-none absolute inset-0 z-10 will-change-transform [backface-visibility:hidden]"
         >
-          <div className="animate-hero-fade-in flex h-full w-full justify-center [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]">
+          <div className="animate-hero-fade-in flex h-full w-full transform-gpu justify-center [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]">
             <Image
               src="/hero-sugih.jpg"
               alt="Moch Sugih Nugraha"
@@ -61,7 +60,7 @@ export default function Hero() {
 
         <motion.div
           style={{ y: textY, opacity: fade }}
-          className="pointer-events-none absolute inset-0 z-20 flex w-full flex-col items-center justify-end pb-10 mix-blend-difference md:pb-20"
+          className="pointer-events-none absolute inset-0 z-20 flex w-full flex-col items-center justify-end pb-10 mix-blend-difference will-change-transform md:pb-20"
         >
           <div className="animate-hero-copy-in flex flex-col items-start">
             <h3 className="mb-0 ml-1 font-[family-name:var(--font-shantell)] text-3xl font-light text-white md:mb-2 md:text-5xl">
