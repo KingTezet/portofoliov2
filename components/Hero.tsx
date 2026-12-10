@@ -48,10 +48,10 @@ export default function Hero() {
         >
           <div className="animate-hero-fade-in flex h-full w-full justify-center [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]">
             <Image
-              src="/profile-sugih.jpg"
+              src="/hero-sugih.jpg"
               alt="Moch Sugih Nugraha"
-              width={3024}
-              height={4032}
+              width={1536}
+              height={2048}
               priority
               sizes="(min-width: 768px) 760px, 100vw"
               className="h-full w-full object-cover object-top md:w-auto md:max-w-[760px] md:[mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_82%,transparent_100%)]"
