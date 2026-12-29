@@ -4,6 +4,7 @@ import "./globals.css";
 import Footer from "@/components/Footer";
 import { MotionProvider, ScrollProgress } from "@/components/motion";
 import SmoothScroll from "@/components/SmoothScroll";
+import { DESCRIPTION, NAME, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -25,10 +26,6 @@ const bebas = Bebas_Neue({
   weight: "400",
 });
 
-const SITE_URL = "https://www.mochsugihnugraha.my.id";
-const NAME = "Moch Sugih Nugraha";
-const DESCRIPTION =
-  "Moch Sugih Nugraha is a frontend engineer from Sumedang, Indonesia, building fast, accessible web products with React, Next.js, TypeScript and Supabase.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -78,38 +75,6 @@ export const metadata: Metadata = {
   },
 };
 
-const personJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
-      name: NAME,
-      alternateName: ["Moch. Sugih Nugraha", "Sugih Nugraha"],
-      url: SITE_URL,
-      image: `${SITE_URL}/profile-sugih.jpg`,
-      jobTitle: "Frontend Engineer",
-      description: DESCRIPTION,
-      email: "mailto:mochsugihnugraha@gmail.com",
-      address: { "@type": "PostalAddress", addressLocality: "Sumedang", addressRegion: "Jawa Barat", addressCountry: "ID" },
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Universitas Sebelas April" },
-      knowsAbout: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "WebXR", "Three.js"],
-      sameAs: [
-        "https://github.com/KingTezet",
-        "https://www.linkedin.com/in/moch-sugih-nugraha/",
-        "https://instagram.com/sugihnugrahaa",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: NAME,
-      publisher: { "@id": `${SITE_URL}/#person` },
-    },
-  ],
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -120,11 +85,6 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${shantell.variable} ${bebas.variable} font-sans bg-[#f5f5f4] text-zinc-900 antialiased`}
       >
-        <script
-          type="application/ld+json"
-          // Structured data so Google can tie the name, photo and profiles together.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
         <SmoothScroll>
           <MotionProvider>
             <ScrollProgress />

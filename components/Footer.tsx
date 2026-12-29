@@ -17,7 +17,8 @@ const socials = [
 export default function Footer() {
   const year = new Date().getFullYear();
   const pathname = usePathname();
-  if (pathname?.startsWith("/admin")) return null;
+  // /work is shared in proposals and must not show contact details.
+  if (pathname?.startsWith("/admin") || pathname === "/work") return null;
 
   return (
     <>

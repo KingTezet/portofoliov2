@@ -16,7 +16,7 @@ const experience: ExperienceItem[] = [
   {
     role: "Product Engineer & Growth Lead",
     org: "Chogo Coffee · Contract, Remote",
-    period: "May 2026 — Present",
+    period: "May 2026 — Sep 2026",
     points: [
       "Built the Next.js App Router interface and Supabase data layer for an F&B operations platform covering POS, online ordering, attendance, payroll, and loyalty.",
       "Launched a self-service ordering flow that processed 500+ transactions in its first month.",
@@ -27,7 +27,7 @@ const experience: ExperienceItem[] = [
   {
     role: "Full-Stack & Automation Engineer",
     org: "PT Ngulik Teknologi Digital",
-    period: "Mar 2026 — Present",
+    period: "Mar 2026 — Sep 2026",
     points: [
       "Connected Instagram publishing and a WhatsApp customer-service bot to n8n workflows. The bot handles about 70% of Tier-1 inquiries and reduced typical response time from about 2 hours to under 3 seconds.",
     ],
