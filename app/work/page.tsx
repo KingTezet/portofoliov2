@@ -32,6 +32,10 @@ const slugs = [
 ];
 
 const projects = slugs.flatMap((slug) => curatedProjects.find((p) => p.slug === slug) ?? []);
+const moreProjects = curatedProjects.filter((p) => !slugs.includes(p.slug));
+
+// These demos show my own WhatsApp or GitHub link, so they are listed without a link here.
+const demoHasContact = new Set(["nata-focus-os", "nata-space"]);
 
 const label = "font-mono text-xs uppercase tracking-wider text-zinc-500";
 
@@ -53,8 +57,8 @@ export default function WorkPage() {
           <p className="text-sm font-medium text-zinc-500">{NAME}</p>
           <h1 className="font-sf-pro mt-3 text-5xl font-medium leading-none tracking-tight md:text-7xl">Selected Work</h1>
           <p className="mt-6 text-lg leading-relaxed text-zinc-600">
-            Web apps, operations dashboards, and automations built with Next.js, TypeScript, Supabase, and n8n. Each
-            project below covers the problem, what I built, and the result.
+            Web apps, operations dashboards, and automations built with Next.js, TypeScript, Supabase, and n8n. The
+            case studies cover the problem, my role, and what I built.
           </p>
         </header>
 
@@ -152,6 +156,36 @@ export default function WorkPage() {
                 "Marketing copy went from about 15 minutes to under 1 minute per asset.",
               ]}
             />
+          </div>
+        </section>
+
+        <section className="border-t border-zinc-200 pt-14">
+          <h2 className="font-sf-pro text-4xl font-medium tracking-tight">More work</h2>
+          <p className="mt-3 text-base text-zinc-600">Personal products, design concepts, and a company profile.</p>
+          <div className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2">
+            {moreProjects.map((p) => (
+              <article key={p.slug}>
+                {p.thumbnail_url && (
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100">
+                    <Image src={p.thumbnail_url} alt={p.title} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+                  </div>
+                )}
+                <h3 className="font-sf-pro mt-5 text-xl font-medium leading-snug tracking-tight">{p.title}</h3>
+                {p.context && <p className="mt-1 text-sm text-zinc-500">{p.context}</p>}
+                <p className="mt-3 text-base leading-relaxed text-zinc-700">{p.summary}</p>
+                <p className="mt-3 text-sm leading-6 text-zinc-500">{p.tags.join(" · ")}</p>
+                {p.demo_url && !demoHasContact.has(p.slug) && (
+                  <a
+                    href={p.demo_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex text-sm font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-zinc-900"
+                  >
+                    Visit live site
+                  </a>
+                )}
+              </article>
+            ))}
           </div>
         </section>
       </div>
